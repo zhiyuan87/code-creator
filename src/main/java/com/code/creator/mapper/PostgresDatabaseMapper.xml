@@ -4,18 +4,20 @@
 
     <!-- 查询 PostgreSQL 表注释 -->
     <select id="findTableComment" resultType="string">
-        SELECT obj_description(table_name::regclass)
+        SELECT obj_description(format('%I.%I', table_schema, table_name)::regclass)
         FROM information_schema.tables
         WHERE table_catalog = current_database()
+          AND table_schema = 'public'
           AND table_name = #{table}
     </select>
 
     <!-- 查询 PostgreSQL 表列信息 -->
     <select id="findTableColumns" resultType="java.util.HashMap">
         SELECT *,
-               col_description(table_name::regclass, ordinal_position) column_comment
+               col_description(format('%I.%I', table_schema, table_name)::regclass, ordinal_position) column_comment
         FROM information_schema.columns
         WHERE table_catalog = current_database()
+          AND table_schema = 'public'
           AND table_name = #{table}
         ORDER BY ordinal_position
     </select>
