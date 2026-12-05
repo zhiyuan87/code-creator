@@ -223,6 +223,8 @@ public class EntityGenerator extends AbstractCodeGenerator {
 
             if (javaFieldType.equals("String")) {
                 // 处理 PostgreSQL 类型转换标记
+                defaultValue = Strings.CS.removeEnd(defaultValue, "::jsonb");
+                defaultValue = Strings.CS.removeEnd(defaultValue, "::json");
                 defaultValue = defaultValue.replace("::text", "")
                         .replace("::character varying", "")
                         .replace("'", "");
