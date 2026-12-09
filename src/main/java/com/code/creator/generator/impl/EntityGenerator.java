@@ -81,6 +81,7 @@ public class EntityGenerator extends AbstractCodeGenerator {
             case "SMALLINT" -> "Short";
             case "TINYINT" -> "Byte";
             case "DECIMAL", "NUMERIC" -> "BigDecimal";
+            case "DECIMAL[]", "NUMERIC[]" -> "BigDecimal[]";
             case "FLOAT" -> "Float";
             case "DOUBLE" -> "Double";
 
@@ -137,6 +138,7 @@ public class EntityGenerator extends AbstractCodeGenerator {
         context.getColumns().stream()
                 .filter(column -> !shouldIgnoreFieldInEntity(column.getColumnName()))
                 .map(column -> getJavaType(column.getDataType()))
+                .map(type -> Strings.CS.removeEnd(type, "[]"))
                 .distinct()
                 .forEach(type -> {
                     switch (type) {

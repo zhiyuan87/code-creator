@@ -58,6 +58,7 @@ public class PostgresDatabaseDaoImpl extends DatabaseDao {
             return switch (udtName == null ? "" : udtName.toLowerCase()) {
                 case "_int4" -> "INTEGER[]";
                 case "_int8" -> "BIGINT[]";
+                case "_numeric" -> "DECIMAL[]";
                 case "_varchar" -> "VARCHAR[]";
                 default -> "VARCHAR";
             };
@@ -88,6 +89,7 @@ public class PostgresDatabaseDaoImpl extends DatabaseDao {
             case "date" -> "DATE";
             case "time without time zone", "time" -> "TIME";
             case "numeric", "decimal" -> "DECIMAL";
+            case "numeric[]", "decimal[]" -> "DECIMAL[]";
             case "real", "float4" -> "FLOAT";
             case "double precision", "float8" -> "DOUBLE";
             case "bytea" -> "BLOB";
